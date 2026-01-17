@@ -1,6 +1,6 @@
-## 2 Heart Animations 
+# 2 Heart Animations 
 
-# Tech Stack:
+## Tech Stack:
 
 1. HTML
 2. CSS
