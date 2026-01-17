@@ -1,0 +1,70 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+body{
+  background:#050505;
+  overflow:hidden;
+  height:100vh;
+  cursor:crosshair;
+}
+
+.heart{
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:120px;
+  height:120px;
+  background:#ff2d55;
+  transform:translate(-50%,-50%) rotate(45deg);
+  animation:pulse 1.4s infinite ease-in-out;
+  box-shadow:0 0 60px rgba(255,45,85,.9);
+}
+.heart::before,
+.heart::after{
+  content:"";
+  position:absolute;
+  width:120px;
+  height:120px;
+  background:#ff2d55;
+  border-radius:50%;
+}
+.heart::before{
+  top:-60px; left:0;
+}
+.heart::after{
+  left:-60px; top:0;
+}
+@keyframes pulse{
+  0%{transform:translate(-50%,-50%) rotate(45deg) scale(1)}
+  50%{transform:translate(-50%,-50%) rotate(45deg) scale(1.15)}
+  100%{transform:translate(-50%,-50%) rotate(45deg) scale(1)}
+}
+.floating-heart{
+  position:absolute;
+  font-size: 25px;
+  color:#ff2d55;
+  pointer-events:none;
+  animation:float 4s linear forwards;
+}
+@keyframes float{
+  0%{
+    transform:translateY(0) scale(1);
+    opacity:1;
+  }
+  100%{
+    transform:translateY(-180px) scale(2);
+    opacity:0;
+  }
+}
+.particle{
+  position:absolute;
+  width: 20px;
+  height: 20px;
+  background:#ff2d55;
+  border-radius:50%;
+  pointer-events:none;
+  box-shadow:0 0 10px #ff2d55;
+  clip-path: polygon(50% 15%, 80% 0%, 100% 25%, 50% 100%, 0% 30%, 10% 0%);
+}
